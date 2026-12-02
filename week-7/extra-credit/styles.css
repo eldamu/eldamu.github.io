@@ -1,0 +1,98 @@
+*{ 
+    --gradident-1: #ccff7c; 
+    --gradident-2: #7aeafe; 
+    --gradident-3: #4577ea; 
+    --gradident-4: #3a4752; 
+    --container-bg: rgba(58, 71, 82, 0.5);
+    --container-shadow: rgba(0, 0, 0, 0.1); 
+    --card-bg:rgba(58, 71, 82, 0.5); 
+    --card-text:#e7eaef; 
+    
+    font-family: "Roboto Mono", monospace;
+    font-size: 32px;
+}
+
+body { 
+    background: linear-gradient(to left top, var(--gradident-1), var(--gradident-2), var(--gradident-3), var(--gradident-4));
+    background-size: 400% 400%;
+    animation: gradient 20s ease infinite;
+    animation-direction: alternate;
+    height: 100vh;  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /*overflow: hidden;*/
+}
+
+@keyframes gradient {
+    0% { 
+        background-position: 0 100%;
+    }
+    50% { 
+        background-position: 100% 100%; 
+    }
+    100% { 
+        background-color: 0 100%;
+    }
+}
+
+#main{ 
+    /* From https://css.glass */
+    background: var(--container-bg);
+    border-radius: 16px;
+    box-shadow: 0 4px 30px var(--container-shadow);
+    backdrop-filter: blur(8.5px);
+    -webkit-backdrop-filter: blur(8.5px);
+    max-width: 50%;
+    display: flex;
+    flex-direction: column;
+}
+
+#sub {
+    display: flex;
+    flex-direction: row;
+    overflow-x: scroll;
+    gap: 1rem;
+    margin: 12px; 
+    scroll-snap-type: x mandatory;
+}
+#title { 
+    background-color: var(--card-bg);
+    margin: 24px;
+    margin-bottom: 0; 
+    border-radius: 12px; 
+    padding: 0;
+    justify-items: flex-start;
+}
+
+h2 { 
+    margin: 1rem; 
+    color: white; 
+    font-size: 1.5rem;
+    height: 20%;
+}
+
+#card { 
+    display: flex;
+    flex-direction: column;
+    overflow-x: scroll;
+    min-width: 40%;
+    margin: 24px; 
+    margin-top: 0; 
+    gap: 8px; 
+    scroll-snap-align: center;
+}
+
+#card > div { 
+    background-color: var(--card-bg);
+    color: var(--card-text); 
+    border-radius: 12px;
+    padding: 12px; 
+    min-width: 25%;
+    font-size: 0.5rem;
+}
+
+
+b { 
+    font-size: 0.6rem;
+}
